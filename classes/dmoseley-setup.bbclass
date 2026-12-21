@@ -230,39 +230,8 @@ IMAGE_BOOT_FILES:append:intel-corei7-64 = " \
     ${EFI_SECUREBOOT_BOOT_FILES} \
 "
 
-#
-# Settings for Toradex boards
-#
-DISTROOVERRIDES:append:apalis-imx6 = ":upstream"
-DISTROOVERRIDES:append:colibri-imx6 = ":upstream"
-DISTROOVERRIDES:append:colibri-imx6ull = ":upstream"
-DISTROOVERRIDES:append:colibri-imx6ull-emmc = ":upstream"
-DISTROOVERRIDES:append:colibri-imx7 = ":upstream"
-DISTROOVERRIDES:append:colibri-imx7-emmc = ":upstream"
-IMX_DEFAULT_BSP:apalis-imx6 = "mainline"
-IMX_DEFAULT_BSP:colibri-imx6 = "mainline"
-IMX_DEFAULT_BSP:colibri-imx6ull = "mainline"
-IMX_DEFAULT_BSP:colibri-imx6ull-emmc = "mainline"
-IMX_DEFAULT_BSP:colibri-imx7 = "mainline"
-IMX_DEFAULT_BSP:colibri-imx7-ennc = "mainline"
-OVERRIDES:prepend = "${@'toradex:' if d.getVar('MACHINE',True).startswith('colibri') or d.getVar('MACHINE',True).startswith('apalis') or d.getVar('MACHINE',True).startswith('verdin') else ''}"
-PREFERRED_PROVIDER_u-boot:toradex = "u-boot-toradex"
-PREFERRED_PROVIDER_virtual/bootloader:toradex = "u-boot-toradex"
-PREFERRED_PROVIDER_virtual/dtb:toradex = "device-tree-overlays"
-DISTROOVERRIDES:append:toradex = ":tdx"
-TORADEX_BSP_VERSION = "toradex-bsp-6.2.0"
-TEZI_STORAGE_DEVICE:apalis-imx6 = "mmcblk0"
-# Meta-virtualization brings this in but it doesn't work with linux-toradex
-KERNEL_FEATURES:remove:toradex = "cfg/virtio.scc"
-WIFI_IFACE:toradex:dmoseley-systemd = "wlp1s0"
-WIFI_IFACE:apalis-imx6 = ""
-WIFI_IFACE:toradex:dmoseley-connman = "mlan0"
-WIFI_IFACE:toradex:dmoseley-networkmanager = "wlp1s0"
-XSERVER_DRIVER:remove:toradex:mx8 = "xf86-video-imx-vivante"
-
 # Default for HDMI
 DMOSELEY_DISPLAY_RESOLUTION ?= "1920x1080"
-DMOSELEY_DISPLAY_RESOLUTION:colibri-imx7-emmc ?= "800x480"
 DMOSELEY_DISPLAY_RESOLUTION:rpi ?= "800x480"
 DMOSELEY_DISPLAY_RESOLUTION:intel-corei7-64 ?= "800x600"
 
