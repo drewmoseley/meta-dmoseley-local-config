@@ -10,15 +10,10 @@ python() {
         'dmoseley-networkmanager',       # Use networkmanager
         'dmoseley-connman',              # Use connman
         'dmoseley-wifi',                 # Use wifi and install device firmware blobs
-        'dmoseley-localntp',             # Use a custom local NTP server
-        'dmoseley-access-point',         # Enable access point mode
         'dmoseley-fastboot',             # Fastboot mode
         'dmoseley-persistent-logs',      # Enable persistent storage for all logs
-        'dmoseley-readonly',             # Use readonly
         'dmoseley-labnetworks',          # Connect to caribbean-Lab
-        'dmoseley-homenetworks',         # Connect to caribbean
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
-        'dmoseley-ptest',                # Enable all ptest configs
         'dmoseley-users'                 # Enable extra users and passwords
     }
 
@@ -43,10 +38,6 @@ python() {
             networkManagersConfigured += " " + networkManager
     if (numberOfNetworkManagersConfigured != 1):
         bb.fatal("Must specify exactly one network manager: %s." % networkManagersConfigured)
-
-    if bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-access-point', True, False, d) and \
-       bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-networkmanager', False, True, d):
-        bb.fatal("Building access-point requires networkmanager.")
 }
 
 OVERRIDES:prepend = "${@'dmoseley-qemu:' if d.getVar('MACHINE',True).startswith('qemu') else ''}"
@@ -90,7 +81,6 @@ IMAGE_FSTYPES_REMOVE_COMMUNITY = " \
     ${@bb.utils.contains("SOC_FAMILY", "rpi", "wic.bz2", "", d)} \
 "
 
-DMOSELEY_LOCAL_NTP_ADDRESS ??= "192.168.7.41"
 
 # Multimedia licensing
 LICENSE_FLAGS_ACCEPTED:append = " commercial "
@@ -214,9 +204,6 @@ DMOSELEY_DISPLAY_RESOLUTION ?= "1920x1080"
 DMOSELEY_DISPLAY_RESOLUTION:rpi ?= "800x480"
 DMOSELEY_DISPLAY_RESOLUTION:intel-corei7-64 ?= "800x600"
 
-# Readonly settings
-EXTRA_IMAGE_FEATURES:append:dmoseley-readonly = " read-only-rootfs "
-
 # Enable splash screen (psplash)
 IMAGE_FEATURES:append:dmoseley-fastboot = " splash "
 QB_KERNEL_CMDLINE_APPEND:dmoseley-fastboot = " quiet vt.global_cursor_default=0 "
@@ -235,9 +222,6 @@ PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
 PREFERRED_RPROVIDER_virtual/wpebackend = "wpebackend-fdo"
 
 inherit image-buildinfo
-
-DISTRO_FEATURES:append:dmoseley-ptest = " ptest "
-EXTRA_IMAGE_FEATURES:append:dmoseley-ptest = " ptest-pkgs "
 
 DISTRO_FEATURES:append = " virtualization "
 IMAGE_INSTALL:append = " docker ca-certificates "
