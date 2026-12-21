@@ -1,4 +1,4 @@
-DMOSELEY_FEATURES = "dmoseley-setup dmoseley-wifi dmoseley-labnetworks dmoseley-users"
+DMOSELEY_FEATURES = "dmoseley-setup dmoseley-networkd dmoseley-wifi dmoseley-labnetworks dmoseley-users"
 OVERRIDES =. "dmoseley-setup:"
 
 python() {
@@ -22,7 +22,13 @@ python() {
         'dmoseley-users'                 # Enable extra users and passwords
     }
 
-    for feature in d.getVar('DMOSELEY_FEATURES').split():
+    # networkd is the default network manager; choosing connman or networkmanager replaces it.
+    features = d.getVar('DMOSELEY_FEATURES').split()
+    if 'dmoseley-networkd' in features and ('dmoseley-connman' in features or 'dmoseley-networkmanager' in features):
+        features.remove('dmoseley-networkd')
+        d.setVar('DMOSELEY_FEATURES', ' '.join(features))
+
+    for feature in features:
         if feature.startswith("dmoseley-"):
             if feature not in dmoseley_local_features:
                 bb.fatal("%s from DMOSELEY_FEATURES is not a valid local feature."
