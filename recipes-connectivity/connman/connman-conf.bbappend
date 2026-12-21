@@ -9,7 +9,7 @@ FILES:${PN}:append:dmoseley-labnetworks = " /var/lib/connman/caribbean-Lab.confi
 
 do_install:append:dmoseley-setup() {
 	install -d -m 0755 ${D}${sysconfdir}/connman
-	install -m 0644 ${WORKDIR}/main-ethernet-first.conf ${D}${sysconfdir}/connman/main.conf
+	install -m 0644 ${UNPACKDIR}/main-ethernet-first.conf ${D}${sysconfdir}/connman/main.conf
 	install -d -m 0755 ${D}/var/lib/connman
 	install -m 0600 ${S}/settings ${S}/*.config ${D}/var/lib/connman/
 }

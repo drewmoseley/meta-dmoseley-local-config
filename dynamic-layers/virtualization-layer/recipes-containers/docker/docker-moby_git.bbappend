@@ -6,5 +6,5 @@ SRC_URI += " \
 
 do_install:append() {
     install -m 0744 -d ${D}${sysconfdir}/docker
-    install -m 0644 ${WORKDIR}/daemon.json ${D}${sysconfdir}/docker
+    install -m 0644 ${UNPACKDIR}/daemon.json ${D}${sysconfdir}/docker
 }

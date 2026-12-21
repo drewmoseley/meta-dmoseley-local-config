@@ -25,7 +25,7 @@ do_install() {
 		install -m 0755 ~/SyncThing/mackup/bin/$script ${D}/home/dmoseley/SyncThing/mackup/bin/
 	done
 	install -d -m 700 ${D}/home/dmoseley/.ssh
-	install -m 600 ${WORKDIR}/authorized_keys ${D}/home/dmoseley/.ssh/authorized_keys
+	install -m 600 ${UNPACKDIR}/authorized_keys ${D}/home/dmoseley/.ssh/authorized_keys
 	chown -R 1000:1000 ${D}/home/dmoseley
 }
 

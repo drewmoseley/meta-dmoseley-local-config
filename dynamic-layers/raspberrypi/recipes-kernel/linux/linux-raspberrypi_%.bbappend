@@ -15,7 +15,7 @@ SERIAL:dmoseley-fastboot=""
 CMDLINE:prepend = " ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','quiet vt.global_cursor_default=0','console=tty1',d)} "
 
 do_compile:prepend() {
-    install -m 644 ${WORKDIR}/${LOGO} ${S}/drivers/video/logo/logo_linux_clut224.ppm
+    install -m 644 ${UNPACKDIR}/${LOGO} ${S}/drivers/video/logo/logo_linux_clut224.ppm
 }
 
 RPI_KERNEL_DEVICETREE_OVERLAYS:append:dmoseley-setup = " overlays/gpio-shutdown.dtbo "

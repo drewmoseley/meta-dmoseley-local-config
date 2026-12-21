@@ -9,8 +9,8 @@ inherit ${@bb.utils.contains('DISTRO_FEATURES', 'efi-secure-boot', 'user-key-sto
 addtask dmoseley_sign after do_compile before do_install
 python do_dmoseley_sign:class-target() {
     if bb.utils.contains('DISTRO_FEATURES', 'efi-secure-boot', True, False, d):
-        uks_bl_sign("%s/unifont.pf2" % d.getVar('WORKDIR'), d)
-        uks_bl_sign("%s/%s" % (d.getVar('WORKDIR'), d.getVar('GRUB_SPLASH_IMAGE_FILE')), d)
+        uks_bl_sign("%s/unifont.pf2" % d.getVar('UNPACKDIR'), d)
+        uks_bl_sign("%s/%s" % (d.getVar('UNPACKDIR'), d.getVar('GRUB_SPLASH_IMAGE_FILE')), d)
 }
 do_dmoseley_sign[prefuncs] += "${@bb.utils.contains('DISTRO_FEATURES', 'efi-secure-boot', 'check_deploy_keys', '', d)}"
 do_dmoseley_sign[prefuncs] += "${@'check_boot_public_key' if d.getVar('GRUB_SIGN_VERIFY', True) == '1' else ''}"
@@ -21,11 +21,11 @@ python do_dmoseley_sign() {
 do_deploy:append:class-target() {
     if [ "${PN}" = "${BPN}" ]; then
         # Only install these files from the target package, and not the native one
-        install -m 644 ${WORKDIR}/${GRUB_SPLASH_IMAGE_FILE} ${DEPLOYDIR}
-        install -m 644 ${WORKDIR}/unifont.pf2 ${DEPLOYDIR}
+        install -m 644 ${UNPACKDIR}/${GRUB_SPLASH_IMAGE_FILE} ${DEPLOYDIR}
+        install -m 644 ${UNPACKDIR}/unifont.pf2 ${DEPLOYDIR}
         if "${@bb.utils.contains('DISTRO_FEATURES', 'efi-secure-boot', 'true', 'false', d)}"; then
-            install -m 644 ${WORKDIR}/${GRUB_SPLASH_IMAGE_FILE}${SB_FILE_EXT} ${DEPLOYDIR}
-            install -m 644 ${WORKDIR}/unifont.pf2${SB_FILE_EXT} ${DEPLOYDIR}
+            install -m 644 ${UNPACKDIR}/${GRUB_SPLASH_IMAGE_FILE}${SB_FILE_EXT} ${DEPLOYDIR}
+            install -m 644 ${UNPACKDIR}/unifont.pf2${SB_FILE_EXT} ${DEPLOYDIR}
         fi
     fi
 }

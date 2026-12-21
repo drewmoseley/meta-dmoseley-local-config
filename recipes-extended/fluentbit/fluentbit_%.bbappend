@@ -14,7 +14,7 @@ SRC_URI += " \
 "
 
 do_install:append() {
-    install -m 0644 ${WORKDIR}/*.conf ${D}${sysconfdir}/td-agent-bit
+    install -m 0644 ${UNPACKDIR}/*.conf ${D}${sysconfdir}/td-agent-bit
     sed -i -e 's/@FLEET_SERVER_URI@/${FLEET_SERVER_URI}/g' ${D}${sysconfdir}/td-agent-bit/*.conf
     echo '' >> ${D}${sysconfdir}/td-agent-bit/td-agent-bit.conf
     echo '@INCLUDE input_*.conf' >> ${D}${sysconfdir}/td-agent-bit/td-agent-bit.conf
