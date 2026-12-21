@@ -5,10 +5,9 @@ SRC_URI:append:dmoseley-fastboot = " \
 "
 
 SRC_URI:append = " \
-    file://0001-ARM-dts-am335x-pocketbeagle-choose-tick-timer.patch \
     file://enable-ums-command.cfg \
     "
 
 do_configure:append:beaglebone() {
-    cat ${WORKDIR}/enable-ums-command.cfg >> ${B}/.configure                                       
+    cat ${UNPACKDIR}/enable-ums-command.cfg >> ${B}/.configure                                       
 }
