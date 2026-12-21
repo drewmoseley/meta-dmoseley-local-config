@@ -11,7 +11,6 @@ python() {
         'dmoseley-connman',              # Use connman
         'dmoseley-wifi',                 # Use wifi and install device firmware blobs
         'dmoseley-fastboot',             # Fastboot mode
-        'dmoseley-persistent-logs',      # Enable persistent storage for all logs
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
         'dmoseley-users'                 # Enable extra users and passwords
     }
@@ -214,7 +213,6 @@ APPEND:append = " net.ifnames=0 "
 BOOTDD_VOLUME_ID:orange-pi-pc = "o-pi-pc"
 
 # Log processing
-FILESYSTEM_PERMS_TABLES:remove:dmoseley-persistent-logs =  "files/fs-perms-volatile-log.txt"
 
 # Set wpebackend
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"

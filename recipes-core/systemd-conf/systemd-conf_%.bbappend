@@ -22,17 +22,4 @@ do_install:append:dmoseley-setup () {
         install -m 0644 ${UNPACKDIR}/en.network ${D}${sysconfdir}/systemd/network
         install -m 0644 ${UNPACKDIR}/wl.network ${D}${sysconfdir}/systemd/network
     fi
-
-    if ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-persistent-logs','true','false',d)}; then
-        #
-        # Setup persistent systemd journaling.
-        #
-        for conffile in ${D}${systemd_unitdir}/journald.conf.d/00-${PN}.conf; do
-            sed -i -e 's/.*ForwardToSyslog.*/ForwardToSyslog=no/' \
-                   -e 's/.*RuntimeMaxUse.*/RuntimeMaxUse=64M/' $conffile
-            echo "SystemMaxUse=64M" >> $conffile
-            echo "Storage=persistent" >> $conffile
-            echo "Compress=yes" >> $conffile
-        done
-    fi
 }
