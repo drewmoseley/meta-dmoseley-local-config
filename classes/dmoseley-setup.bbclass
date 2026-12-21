@@ -1,15 +1,12 @@
-DMOSELEY_FEATURES = "dmoseley-setup dmoseley-networkd dmoseley-wifi dmoseley-users"
-OVERRIDES =. "dmoseley-setup:"
+DMOSELEY_FEATURES = "dmoseley-networkd dmoseley-users"
 
 python() {
     # Add all possible dmoseley-local features here.
     # Each one will also define the same string in OVERRIDES.
     dmoseley_local_features = {
-        'dmoseley-setup',                # Basic setup -- flag for conditional settings
         'dmoseley-networkd',             # Use systemd-networkd
         'dmoseley-networkmanager',       # Use networkmanager
         'dmoseley-connman',              # Use connman
-        'dmoseley-wifi',                 # Use wifi and install device firmware blobs
         'dmoseley-fastboot',             # Fastboot mode
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
         'dmoseley-users'                 # Enable extra users and passwords
@@ -39,7 +36,6 @@ python() {
 }
 
 OVERRIDES:prepend = "${@'dmoseley-qemu:' if d.getVar('MACHINE',True).startswith('qemu') else ''}"
-DMOSELEY_FEATURES:remove:dmoseley-qemu = " dmoseley-wifi "
 DISTRO_FEATURES:remove:dmoseley-qemu = " wifi "
 
 IMAGE_INSTALL:append = " systemd-analyze "
@@ -47,11 +43,11 @@ IMAGE_INSTALL:append:dmoseley-networkd = " wpa-supplicant "
 IMAGE_INSTALL:append:dmoseley-connman = " connman connman-client connman-conf "
 IMAGE_INSTALL:append:dmoseley-networkmanager = " networkmanager "
 
-DISTRO_FEATURES:append:dmoseley-wifi = " wifi "
+DISTRO_FEATURES:append = " wifi "
 # Add wifi for beaglebone since we will use either a bbb wireless or a USB dongle
-MACHINE_FEATURES:append:dmoseley-wifi:beaglebone-yocto = " wifi "
-MACHINE_FEATURES:append:dmoseley-wifi:beaglebone = " wifi "
-IMAGE_INSTALL:append:dmoseley-wifi = " \
+MACHINE_FEATURES:append:beaglebone-yocto = " wifi "
+MACHINE_FEATURES:append:beaglebone = " wifi "
+IMAGE_INSTALL:append = " \
     ${@bb.utils.contains('MACHINE', 'beaglebone-yocto', 'linux-firmware-wl18xx kernel-module-wl18xx ti-18xx-wlconf linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
     ${@bb.utils.contains('MACHINE', 'beaglebone', 'wl18xx-fw wlconf linux-firmware-wlcommon linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
     ${@bb.utils.contains('MACHINE', 'beagleplay', 'wl18xx-fw wlconf linux-firmware-wlcommon ', '', d)} \

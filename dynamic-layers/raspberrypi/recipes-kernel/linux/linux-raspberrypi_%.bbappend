@@ -18,4 +18,4 @@ do_compile:prepend() {
     install -m 644 ${UNPACKDIR}/${LOGO} ${S}/drivers/video/logo/logo_linux_clut224.ppm
 }
 
-RPI_KERNEL_DEVICETREE_OVERLAYS:append:dmoseley-setup = " overlays/gpio-shutdown.dtbo "
+RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/gpio-shutdown.dtbo "

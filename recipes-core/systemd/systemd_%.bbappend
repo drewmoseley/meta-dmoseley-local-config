@@ -11,5 +11,5 @@ PACKAGECONFIG:append = " ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-netw
 # and the fsck will be skipped.
 PACKAGECONFIG:append = " set-time-epoch"
 
-FILESEXTRAPATHS:prepend:dmoseley-setup := "${THISDIR}/files:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 SRC_URI:append:dmoseley-fastboot = " file://0001-systemd-Disable-getty-service.patch "

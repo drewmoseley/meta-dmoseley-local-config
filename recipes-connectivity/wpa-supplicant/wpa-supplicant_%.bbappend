@@ -1,11 +1,11 @@
-FILESEXTRAPATHS:prepend:dmoseley-setup := "${HOME}/SyncThing/local:"
+FILESEXTRAPATHS:prepend := "${HOME}/SyncThing/local:"
 
 # Install my custom wpa_supplicant configuration.
 SRC_URI:append:dmoseley-networkd = " \
     file://wpa_supplicant-dmoseley-lab.conf \
 "
 
-do_install:append:dmoseley-setup () {
+do_install:append () {
     if ${@bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-networkd', 'true', 'false', d)}; then
         # systemd-networkd
 
