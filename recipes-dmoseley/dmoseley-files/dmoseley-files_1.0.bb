@@ -9,7 +9,7 @@ USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "-u 1000 -g 1000 -m -d /home/dmoseley dmoseley"
 GROUPADD_PARAM:${PN} = "-g 1000 dmoseley"
 
-RDEPENDS:${PN} = "bash sed coreutils udev-extraconf perl"
+RDEPENDS:${PN} = "bash sed coreutils perl"
 
 SRC_URI = " \
     file://authorized_keys \
