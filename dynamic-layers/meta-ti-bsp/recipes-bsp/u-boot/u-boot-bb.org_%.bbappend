@@ -7,7 +7,3 @@ SRC_URI:append:dmoseley-fastboot = " \
 SRC_URI:append = " \
     file://enable-ums-command.cfg \
     "
-
-do_configure:append:beaglebone() {
-    cat ${UNPACKDIR}/enable-ums-command.cfg >> ${B}/.configure                                       
-}
