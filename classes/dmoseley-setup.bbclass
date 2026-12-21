@@ -235,8 +235,6 @@ DMOSELEY_DISPLAY_RESOLUTION ?= "1920x1080"
 DMOSELEY_DISPLAY_RESOLUTION:rpi ?= "800x480"
 DMOSELEY_DISPLAY_RESOLUTION:intel-corei7-64 ?= "800x600"
 
-ACCEPT_FSL_EULA = "1"
-
 # Readonly settings
 EXTRA_IMAGE_FEATURES:append:dmoseley-readonly = " read-only-rootfs "
 
