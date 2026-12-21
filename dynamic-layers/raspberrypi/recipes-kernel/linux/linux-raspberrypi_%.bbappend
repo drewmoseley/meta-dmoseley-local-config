@@ -11,7 +11,7 @@ SRC_URI:append:rpi = " \
     file://enable_splash.cfg \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','file://fastboot.cfg','',d)} \
 "
-SERIAL:dmoseley-fastboot=""
+SERIAL:dmoseley-fastboot = ""
 CMDLINE:prepend = " ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','quiet vt.global_cursor_default=0','console=tty1',d)} "
 
 do_compile:prepend() {

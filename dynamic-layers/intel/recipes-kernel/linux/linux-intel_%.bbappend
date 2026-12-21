@@ -10,7 +10,7 @@ SRC_URI += " \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','file://fastboot.cfg','',d)} \
 "
 
-SERIAL:dmoseley-fastboot=""
+SERIAL:dmoseley-fastboot = ""
 CMDLINE:append = " ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','quiet vt.global_cursor_default=0','console=tty1',d)} "
 
 do_compile:prepend() {
