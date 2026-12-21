@@ -22,8 +22,7 @@ python() {
         'dmoseley-homenetworks',         # Connect to caribbean
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
         'dmoseley-ptest',                # Enable all ptest configs
-        'dmoseley-users',                # Enable extra users and passwords
-        'dmoseley-board-farm-controller' # Settings for the board-farm-controller
+        'dmoseley-users'                 # Enable extra users and passwords
     }
 
     for feature in d.getVar('DMOSELEY_FEATURES').split():
@@ -151,9 +150,6 @@ IMAGE_INSTALL:append = " v4l-utils "
 IMAGE_INSTALL:append = " lshw "
 IMAGE_INSTALL:append = " zram "
 
-IMAGE_INSTALL:append:dmoseley-board-farm-controller = " picocom "
-IMAGE_INSTALL:append:dmoseley-board-farm-controller = " uuu dfu-util "
-IMAGE_INSTALL:append:dmoseley-board-farm-controller = " rsync bzip2 libusb1 "
 
 EXTRA_IMAGE_FEATURES += "package-management"
 EXTRA_IMAGE_FEATURES += "allow-root-login post-install-logging ${@bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-users', '', 'allow-empty-password empty-root-password', d)}"
