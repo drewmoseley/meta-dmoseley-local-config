@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend:dmoseley-networkmanager := "${THISDIR}/files:${HOME}/SyncThing/local/:"
 
-SRC_URI:append:dmoseley-labnetworks:dmoseley-networkmanager = " \
+SRC_URI:append:dmoseley-networkmanager = " \
     file://caribbean-Lab.nmconnection \
 "
 

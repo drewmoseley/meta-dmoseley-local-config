@@ -1,4 +1,4 @@
-DMOSELEY_FEATURES = "dmoseley-setup dmoseley-networkd dmoseley-wifi dmoseley-labnetworks dmoseley-users"
+DMOSELEY_FEATURES = "dmoseley-setup dmoseley-networkd dmoseley-wifi dmoseley-users"
 OVERRIDES =. "dmoseley-setup:"
 
 python() {
@@ -12,7 +12,6 @@ python() {
         'dmoseley-wifi',                 # Use wifi and install device firmware blobs
         'dmoseley-fastboot',             # Fastboot mode
         'dmoseley-persistent-logs',      # Enable persistent storage for all logs
-        'dmoseley-labnetworks',          # Connect to caribbean-Lab
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
         'dmoseley-users'                 # Enable extra users and passwords
     }

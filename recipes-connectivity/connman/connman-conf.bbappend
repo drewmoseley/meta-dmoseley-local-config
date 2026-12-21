@@ -1,9 +1,9 @@
 FILESEXTRAPATHS:prepend:dmoseley-setup := "${THISDIR}/files:${HOME}/SyncThing/local:"
 
 SRC_URI:append:dmoseley-setup = " file://settings file://main-ethernet-first.conf "
-SRC_URI:append:dmoseley-labnetworks = " file://caribbean-Lab.config "
+SRC_URI:append:dmoseley-setup = " file://caribbean-Lab.config "
 FILES:${PN}:append:dmoseley-setup = " /var/lib/connman/settings "
-FILES:${PN}:append:dmoseley-labnetworks = " /var/lib/connman/caribbean-Lab.config "
+FILES:${PN}:append:dmoseley-setup = " /var/lib/connman/caribbean-Lab.config "
 
 do_install:append:dmoseley-setup() {
 	install -d -m 0755 ${D}${sysconfdir}/connman
