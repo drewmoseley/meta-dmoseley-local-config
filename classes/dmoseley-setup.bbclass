@@ -1,4 +1,4 @@
-DMOSELEY_FEATURES = "dmoseley-setup dmoseley-systemd dmoseley-wifi dmoseley-labnetworks dmoseley-users"
+DMOSELEY_FEATURES = "dmoseley-setup dmoseley-wifi dmoseley-labnetworks dmoseley-users"
 OVERRIDES =. "dmoseley-setup:"
 
 python() {
@@ -6,9 +6,6 @@ python() {
     # Each one will also define the same string in OVERRIDES.
     dmoseley_local_features = {
         'dmoseley-setup',                # Basic setup -- flag for conditional settings
-        'dmoseley-busybox',              # Use busybox for system initialization and dev management
-        'dmoseley-sysvinit',             # Use sysvinit for system initialization and dev management
-        'dmoseley-systemd',              # Use systemd for system initialization and dev management
         'dmoseley-networkd',             # Use systemd-networkd
         'dmoseley-networkmanager',       # Use networkmanager
         'dmoseley-connman',              # Use connman
@@ -32,29 +29,14 @@ python() {
                          % feature)
             d.setVar('OVERRIDES:append', ':%s' % feature)
 
-    numberOfInitSystemsConfigured=0
-    for initSystem in [ "busybox", "sysvinit", "systemd" ]:
-        if bb.utils.contains('DMOSELEY_FEATURES', "dmoseley-" + initSystem, True, False, d):
-            numberOfInitSystemsConfigured += 1
-    if (numberOfInitSystemsConfigured != 1):
-        bb.fatal("Must specify exactly one init system.")
-
     numberOfNetworkManagersConfigured=0
     networkManagersConfigured=""
-    for networkManager in [ "networkd", "networkmanager", "connman", "busybox" ]:
+    for networkManager in [ "networkd", "networkmanager", "connman" ]:
         if bb.utils.contains('DMOSELEY_FEATURES', "dmoseley-" + networkManager, True, False, d):
             numberOfNetworkManagersConfigured += 1
             networkManagersConfigured += " " + networkManager
     if (numberOfNetworkManagersConfigured != 1):
         bb.fatal("Must specify exactly one network manager: %s." % networkManagersConfigured)
-
-    if bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-networkd', True, False, d) and \
-       not bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-systemd', True, False, d):
-        bb.fatal("Building networkd without systemd is not supported.")
-
-    if bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-connman', True, False, d) and \
-       not bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-systemd', True, False, d):
-        bb.fatal("Building connman without systemd is not supported.")
 
     if bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-access-point', True, False, d) and \
        bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-networkmanager', False, True, d):
@@ -65,7 +47,7 @@ OVERRIDES:prepend = "${@'dmoseley-qemu:' if d.getVar('MACHINE',True).startswith(
 DMOSELEY_FEATURES:remove:dmoseley-qemu = " dmoseley-wifi "
 DISTRO_FEATURES:remove:dmoseley-qemu = " wifi "
 
-IMAGE_INSTALL:append:dmoseley-systemd = " systemd-analyze "
+IMAGE_INSTALL:append = " systemd-analyze "
 IMAGE_INSTALL:append:dmoseley-networkd = " wpa-supplicant "
 IMAGE_INSTALL:append:dmoseley-connman = " connman connman-client connman-conf "
 IMAGE_INSTALL:append:dmoseley-networkmanager = " networkmanager "
@@ -86,11 +68,6 @@ IMAGE_INSTALL:append:dmoseley-wifi = " \
 
 DTB_FILES:prepend:beaglebone-yocto = " am335x-boneblack-wireless.dtb am335x-pocketbeagle.dtb "
 DTB_FILES:remove:beaglebone-yocto = " am335x-bone.dtb am335x-bonegreen.dtb "
-
-# Enable selected init system
-require ${@bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-sysvinit', 'conf/distro/include/init-manager-sysvinit.inc', '', d)}
-require ${@bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-busybox', 'conf/distro/include/init-manager-mdev-busybox.inc', '', d)}
-require ${@bb.utils.contains('DMOSELEY_FEATURES', 'dmoseley-systemd', 'conf/distro/include/init-manager-systemd.inc', '', d)}
 
 WIFI_IFACE ?= "wlan0"
 
@@ -236,7 +213,6 @@ EXTRA_IMAGE_FEATURES:append:dmoseley-readonly = " read-only-rootfs "
 
 # Enable splash screen (psplash)
 IMAGE_FEATURES:append:dmoseley-fastboot = " splash "
-PACKAGECONFIG:pn-sysvinit = "psplash-text-updates"
 QB_KERNEL_CMDLINE_APPEND:dmoseley-fastboot = " quiet vt.global_cursor_default=0 "
 APPEND:append:dmoseley-fastboot = " quiet vt.global_cursor_default=0 "
 QB_KERNEL_CMDLINE_APPEND:append = " net.ifnames=0 "
