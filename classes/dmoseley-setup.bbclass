@@ -45,10 +45,8 @@ IMAGE_INSTALL:append:dmoseley-networkmanager = " networkmanager "
 
 DISTRO_FEATURES:append = " wifi "
 # Add wifi for beaglebone since we will use either a bbb wireless or a USB dongle
-MACHINE_FEATURES:append:beaglebone-yocto = " wifi "
 MACHINE_FEATURES:append:beaglebone = " wifi "
 IMAGE_INSTALL:append = " \
-    ${@bb.utils.contains('MACHINE', 'beaglebone-yocto', 'linux-firmware-wl18xx kernel-module-wl18xx ti-18xx-wlconf linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
     ${@bb.utils.contains('MACHINE', 'beaglebone', 'wl18xx-fw wlconf linux-firmware-wlcommon linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
     ${@bb.utils.contains('MACHINE', 'beagleplay', 'wl18xx-fw wlconf linux-firmware-wlcommon ', '', d)} \
     ${@bb.utils.contains('MACHINE', 'raspberrypi0', 'linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8821', '', d)} \
@@ -57,21 +55,17 @@ IMAGE_INSTALL:append = " \
     ${@bb.utils.contains('MACHINE', 'orange-pi-zero', 'xradio-firmware xradio', '', d)} \
 "
 
-DTB_FILES:prepend:beaglebone-yocto = " am335x-boneblack-wireless.dtb am335x-pocketbeagle.dtb "
-DTB_FILES:remove:beaglebone-yocto = " am335x-bone.dtb am335x-bonegreen.dtb "
 
 WIFI_IFACE ?= "wlan0"
 
 # Cleanup FSTYPES
 IMAGE_FSTYPES_APPEND_COMMUNITY = " \
     ext4 tar.xz \
-    ${@bb.utils.contains("MACHINE", "beaglebone-yocto", "jffs2.bmap", "", d)} \
     ${@bb.utils.contains("SOC_FAMILY", "rpi", "wic", "", d)} \
 "
 IMAGE_FSTYPES_REMOVE_COMMUNITY = " \
     ext3 \
     tar tar.bz2 tar.gz \
-    ${@bb.utils.contains("MACHINE", "chip", "ext4", "", d)} \
     ${@bb.utils.contains("SOC_FAMILY", "rpi", "wic.bz2", "", d)} \
 "
 
@@ -90,8 +84,6 @@ WKS_FILE:rpi = "sdimage-raspberrypi-dmoseley.wks"
 DISABLE_RPI_BOOT_LOGO:rpi:dmoseley-fastboot = "1"
 RPI_EXTRA_CONFIG:rpi:append = " \nlcd_rotate=2\n "
 VIDEO_CAMERA:rpi = "1"
-# RASPBERRYPI_CAMERA_V2:rpi = "1"
-# RASPBERRYPI_CAMERA_V3:rpi = "1"
 IMAGE_INSTALL:append:rpi = " libcamera-apps "
 SDIMG_ROOTFS_TYPE:rpi = "ext4"
 LICENSE_FLAGS_ACCEPTED:append:rpi = " synaptics-killswitch "
@@ -106,8 +98,6 @@ IMAGE_INSTALL:remove:riscv32 = "kernel-devicetree"
 IMAGE_INSTALL:remove:riscv64 = "kernel-devicetree"
 IMAGE_INSTALL:remove:qemux86 = "kernel-devicetree"
 IMAGE_INSTALL:remove:qemux86-64 = "kernel-devicetree"
-IMAGE_INSTALL:remove:genericx86 = "kernel-devicetree"
-IMAGE_INSTALL:remove:genericx86-64 = "kernel-devicetree"
 IMAGE_INSTALL:remove:genericarm64 = "kernel-devicetree"
 IMAGE_INSTALL:append = " libnss-mdns "
 IMAGE_INSTALL:append = " nano "
@@ -171,8 +161,6 @@ IMAGE_INSTALL:append = " \
 "
 
 
-# Check for CVEs
-# inherit cve-check
 
 GRUB_SPLASH_IMAGE_FILE ?= "Max.tga"
 
@@ -206,9 +194,7 @@ QB_KERNEL_CMDLINE_APPEND:append = " net.ifnames=0 "
 APPEND:append = " net.ifnames=0 "
 
 # Make sure VFAT partition labels are not too long
-BOOTDD_VOLUME_ID:orange-pi-pc = "o-pi-pc"
 
-# Log processing
 
 # Set wpebackend
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"

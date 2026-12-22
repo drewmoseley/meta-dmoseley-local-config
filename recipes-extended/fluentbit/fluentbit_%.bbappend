@@ -14,11 +14,12 @@ SRC_URI += " \
 "
 
 do_install:append() {
-    install -m 0644 ${UNPACKDIR}/*.conf ${D}${sysconfdir}/td-agent-bit
-    sed -i -e 's/@FLEET_SERVER_URI@/${FLEET_SERVER_URI}/g' ${D}${sysconfdir}/td-agent-bit/*.conf
-    echo '' >> ${D}${sysconfdir}/td-agent-bit/td-agent-bit.conf
-    echo '@INCLUDE input_*.conf' >> ${D}${sysconfdir}/td-agent-bit/td-agent-bit.conf
-    echo '@INCLUDE output_*.conf' >> ${D}${sysconfdir}/td-agent-bit/td-agent-bit.conf
+    install -d ${D}${sysconfdir}/fluent-bit
+    install -m 0644 ${UNPACKDIR}/*.conf ${D}${sysconfdir}/fluent-bit
+    sed -i -e 's/@FLEET_SERVER_URI@/${FLEET_SERVER_URI}/g' ${D}${sysconfdir}/fluent-bit/*.conf
+    echo '' >> ${D}${sysconfdir}/fluent-bit/fluent-bit.conf
+    echo '@INCLUDE input_*.conf' >> ${D}${sysconfdir}/fluent-bit/fluent-bit.conf
+    echo '@INCLUDE output_*.conf' >> ${D}${sysconfdir}/fluent-bit/fluent-bit.conf
 }
 
 SYSTEMD_AUTO_ENABLE = "enable"

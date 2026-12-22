@@ -8,12 +8,9 @@ SRC_URI:append = " \
     file://enable_splash.cfg \
     file://led.cfg \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','file://fastboot.cfg','',d)} \
-    ${@bb.utils.contains_any('MACHINE', 'beaglebone-yocto raspberrypi2', 'file://wifi-drivers.cfg file://nfsd.cfg', '', d)} \
+    ${@bb.utils.contains('MACHINE', 'raspberrypi2', 'file://wifi-drivers.cfg file://nfsd.cfg', '', d)} \
 "
 
-SRC_URI:append:beaglebone-yocto = " \
-    file://usb_eth_drivers_for_rootfs.cfg \
-"
 SERIAL:dmoseley-fastboot = ""
 CMDLINE:append = " ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','quiet vt.global_cursor_default=0','console=tty1',d)} "
 
