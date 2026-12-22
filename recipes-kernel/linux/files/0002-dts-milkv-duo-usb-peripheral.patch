@@ -1,0 +1,19 @@
+From: Drew Moseley
+Subject: [PATCH] dts: milkv-duo: use the USB controller as a gadget
+
+The Duo has no network except USB; run the controller in peripheral mode.
+
+Upstream-Status: Inappropriate [local]
+---
+diff --git a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+index 0e6d79e6e..035ee1057 100644
+--- a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
++++ b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+@@ -102,6 +102,6 @@ &uart0 {
+ };
+ 
+ &usb {
+-	dr_mode = "host";
++	dr_mode = "peripheral";
+ 	status = "okay";
+ };

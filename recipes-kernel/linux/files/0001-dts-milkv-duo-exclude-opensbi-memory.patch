@@ -1,0 +1,24 @@
+From: Drew Moseley
+Subject: [PATCH] dts: milkv-duo: exclude the memory occupied by OpenSBI
+
+Rebased onto the 6.19 devicetree (replaces the meta-riscv 6.17 patch).
+
+Upstream-Status: Inappropriate [local]
+---
+diff --git a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+index 0e6d79e6e..acecec12c 100644
+--- a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
++++ b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+@@ -28,6 +28,12 @@ reserved-memory {
+ 		#size-cells = <1>;
+ 		ranges;
+ 
++		opensbi: region@80000000 {
++			compatible = "removed-dma-pool";
++			reg = <0x80000000 0x60000>;
++			no-map;
++		};
++
+ 		coprocessor_rtos: region@83f40000 {
+ 			reg = <0x83f40000 0xc0000>;
+ 			no-map;

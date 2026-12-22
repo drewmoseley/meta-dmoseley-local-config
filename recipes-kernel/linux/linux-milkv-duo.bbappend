@@ -1,3 +1,16 @@
-# Milk-V Duo (meta-riscv mainline kernel): enable zram so the zram-swap service works.
+# Milk-V Duo (meta-riscv mainline kernel).
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
-SRC_URI:append = " file://zram.cfg"
+
+# 6.17 has no USB controller or PHY node for the CV1800B; 6.19 does. Use 6.19.y.
+LINUX_VERSION = "6.19.14"
+BRANCH = "linux-6.19.y"
+SRCREV = "v6.19.14"
+
+# meta-riscv's OpenSBI memory patch does not apply to 6.19; ours does the same there.
+SRC_URI:remove = "file://dts-exclude-memory-occupied-by-opensbi.patch"
+SRC_URI:append = " \
+    file://0001-dts-milkv-duo-exclude-opensbi-memory.patch \
+    file://0002-dts-milkv-duo-usb-peripheral.patch \
+    file://zram.cfg \
+    file://usb-gadget.cfg \
+"
