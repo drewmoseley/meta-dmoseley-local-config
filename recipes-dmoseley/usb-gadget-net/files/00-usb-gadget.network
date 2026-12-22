@@ -1,0 +1,14 @@
+# The gadget ethernet device (driver g_ether). The Duo is the 192.168.42.0/24 router and
+# runs a DHCP server, so a host that plugs in gets an address (the Duo is 192.168.42.1).
+[Match]
+Driver=g_ether
+
+[Network]
+Address=192.168.42.1/24
+DHCPServer=yes
+LinkLocalAddressing=no
+
+[DHCPServer]
+PoolOffset=10
+PoolSize=20
+EmitDNS=no

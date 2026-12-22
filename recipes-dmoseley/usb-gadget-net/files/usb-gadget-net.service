@@ -1,0 +1,14 @@
+[Unit]
+Description=USB ethernet gadget (ECM)
+Requires=sys-kernel-config.mount
+After=sys-kernel-config.mount
+Before=network-pre.target systemd-networkd.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/usb-gadget-net
+
+[Install]
+WantedBy=multi-user.target
