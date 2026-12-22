@@ -1,21 +1,21 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+FILESEXTRAPATHS:prepend:dmoseley-setup := "${THISDIR}/files:"
 
 inherit systemd
 
-SRC_URI:append = " \
+SRC_URI:append:dmoseley-setup = " \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','file://eth.network', '', d)} \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','file://en.network', '', d)} \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','file://wl.network', '', d)} \
 "
 
-FILES:${PN}:append = " \
+FILES:${PN}:append:dmoseley-setup = " \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','${sysconfdir}/systemd/network/eth.network', '', d)} \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','${sysconfdir}/systemd/network/en.network', '', d)} \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','${sysconfdir}/systemd/network/wl.network', '', d)} \
 "
 
 
-do_install:append () {
+do_install:append:dmoseley-setup () {
     if ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-networkd','true','false',d)}; then
         install -d ${D}${sysconfdir}/systemd/network
         install -m 0644 ${UNPACKDIR}/eth.network ${D}${sysconfdir}/systemd/network

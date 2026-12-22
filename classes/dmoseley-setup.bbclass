@@ -1,5 +1,10 @@
 DMOSELEY_FEATURES = "dmoseley-networkd dmoseley-users"
 
+# Gate for this layer's bbappends: they only apply when this class is inherited
+# (the distro and the kas riscv overlay do so).  A build that merely lists the
+# layer in BBLAYERS stays unchanged.
+OVERRIDES =. "dmoseley-setup:"
+
 python() {
     # Add all possible dmoseley-local features here.
     # Each one will also define the same string in OVERRIDES.
