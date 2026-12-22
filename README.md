@@ -48,13 +48,13 @@ A few machine-scoped settings in `conf/layer.conf` (Milk-V Duo) apply either way
 * `dmoseley-features`: validates `DMOSELEY_FEATURES` and picks the network manager.
 * `dmoseley-hardware`: wifi firmware per machine, RPi and Intel console and boot settings, splash.
 * `dmoseley-image`: common packages, image types, package feed, release file.
-* `dmoseley-users`: extra users, password hash and `dmoseley-files`.
+* `dmoseley-users`: extra users, password hash, the `dmoseley-files` and (opt-in) `dmoseley-homefiles` recipes.
 
 `dmoseley-grub-efi-impl` is used by the `grub-efi` bbappend.
 
 ## DMOSELEY_FEATURES
 
-Set in `local.conf`. The default is `dmoseley-networkd dmoseley-users`. Unknown
+Set in `local.conf`. The default is `dmoseley-networkd dmoseley-users dmoseley-dotfiles`. Unknown
 `dmoseley-*` names fail the parse.
 
 | Feature | Effect |
@@ -64,7 +64,8 @@ Set in `local.conf`. The default is `dmoseley-networkd dmoseley-users`. Unknown
 | `dmoseley-connman` | ConnMan instead of networkd. |
 | `dmoseley-fastboot` | Quiet boot, splash, no VT console. |
 | `dmoseley-passwordless` | No password logins; assumes ssh keys. |
-| `dmoseley-users` | Extra users and passwords, and the `dmoseley-files` recipe (needs `~/SyncThing` files on the build host). |
+| `dmoseley-users` | The `dmoseley` user (uid 1000), its ssh `authorized_keys` and the password hash for it and root. Builds on any host. |
+| `dmoseley-dotfiles` | Copies dotfiles and two scripts from the build host's `$HOME` into `/home/dmoseley` (the `dmoseley-homefiles` recipe; the recipe name cannot match the feature name, because a recipe name that is in `OVERRIDES` fails QA). Remove it for builds on a host that lacks them. |
 
 Choosing `dmoseley-networkmanager` or `dmoseley-connman` drops `dmoseley-networkd`
 automatically. Exactly one network manager must remain.

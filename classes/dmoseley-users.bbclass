@@ -7,3 +7,5 @@ EXTRA_USERS_PARAMS:dmoseley-users = "\
     usermod -p '${PASSWD}' root; \
     "
 IMAGE_INSTALL:append:dmoseley-users = " dmoseley-files "
+
+IMAGE_INSTALL:append:dmoseley-dotfiles = " dmoseley-homefiles "

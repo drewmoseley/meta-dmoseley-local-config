@@ -1,6 +1,6 @@
 # Validates DMOSELEY_FEATURES, adds each feature to OVERRIDES and picks the network manager.
 
-DMOSELEY_FEATURES = "dmoseley-networkd dmoseley-users"
+DMOSELEY_FEATURES = "dmoseley-networkd dmoseley-users dmoseley-dotfiles"
 python() {
     # Add all possible dmoseley-local features here.
     # Each one will also define the same string in OVERRIDES.
@@ -10,7 +10,8 @@ python() {
         'dmoseley-connman',              # Use connman
         'dmoseley-fastboot',             # Fastboot mode
         'dmoseley-passwordless',         # Disable all password based logins; assumes ssh key-based authentication
-        'dmoseley-users'                 # Enable extra users and passwords
+        'dmoseley-users',                # Extra users and passwords
+        'dmoseley-dotfiles'              # Copy the build host's dotfiles into the image (needs them in $HOME)
     }
 
     # networkd is the default network manager; choosing connman or networkmanager replaces it.
