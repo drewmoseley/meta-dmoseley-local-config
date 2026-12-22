@@ -5,6 +5,9 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 inherit useradd
 
+# Nothing to unpack as source; the only SRC_URI file is installed directly.
+S = "${UNPACKDIR}"
+
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "-u 1000 -g 1000 -m -d /home/dmoseley dmoseley"
 GROUPADD_PARAM:${PN} = "-g 1000 dmoseley"
