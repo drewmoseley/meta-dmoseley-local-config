@@ -1,4 +1,4 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:${DMOSELEY_FILES_DIR}:"
 
 SRC_URI:append:dmoseley-fastboot = " \
      file://bootdelay-0.cfg \

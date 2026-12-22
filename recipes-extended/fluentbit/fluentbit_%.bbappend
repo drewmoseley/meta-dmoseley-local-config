@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
-FLEET_SERVER_URI ?= "vhost.lab.moseleynet.net"
+FLEET_SERVER_URI ?= "${DMOSELEY_LAB_SERVER}"
 
 SRC_URI += " \
     file://input_cpu.conf \

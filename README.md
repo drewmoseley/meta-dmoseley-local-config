@@ -70,7 +70,7 @@ Set in `local.conf`. The default is `dmoseley-networkd dmoseley-users dmoseley-d
 Choosing `dmoseley-networkmanager` or `dmoseley-connman` drops `dmoseley-networkd`
 automatically. Exactly one network manager must remain.
 
-Other variables: `DMOSELEY_DISPLAY_RESOLUTION` (per-machine default), `WIFI_IFACE` (default
+Other variables: `DMOSELEY_LAB_SERVER` (host for fluent-bit and the docker registry, default is my lab server; `FLEET_SERVER_URI` overrides it for fluent-bit), `DMOSELEY_DISPLAY_RESOLUTION` (per-machine default), `WIFI_IFACE` (default
 `wlan0`), `PACKAGE_FEED_URIS` (default is a LAN address of mine, override it) and
 `GRUB_SPLASH_IMAGE_FILE`.
 

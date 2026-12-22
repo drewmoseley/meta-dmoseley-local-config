@@ -1,4 +1,4 @@
-FILESEXTRAPATHS:prepend:dmoseley-setup := "${THISDIR}/files:"
+FILESEXTRAPATHS:prepend:dmoseley-setup := "${THISDIR}/files:${DMOSELEY_FILES_DIR}:"
 
 LOGO_PREFIX:dmoseley-setup = "Max_Jojo"
 LOGO:dmoseley-setup = "${LOGO_PREFIX}_${DMOSELEY_DISPLAY_RESOLUTION}.ppm"
