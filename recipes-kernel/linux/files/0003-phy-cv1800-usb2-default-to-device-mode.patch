@@ -1,0 +1,25 @@
+From: Drew Moseley
+Subject: [PATCH] phy: cv1800-usb2: default the PHY to device mode
+
+Upstream-Status: Inappropriate [local]
+---
+diff --git a/drivers/phy/sophgo/phy-cv1800-usb2.c b/drivers/phy/sophgo/phy-cv1800-usb2.c
+index 6fe846534..991619f2b 100644
+--- a/drivers/phy/sophgo/phy-cv1800-usb2.c
++++ b/drivers/phy/sophgo/phy-cv1800-usb2.c
+@@ -144,6 +144,15 @@ static int cv1800_usb_phy_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	phy_set_drvdata(phy->phy, phy);
++
++	/*
++	 * dwc2 never calls phy_set_mode(), so the ID pin state is whatever the
++	 * pad floats at and the controller never sees a B-session. Default the
++	 * PHY to device mode (boards that use the port as a host must override).
++	 */
++	ret = cv1800_usb_phy_set_mode(phy->phy, PHY_MODE_USB_DEVICE, 0);
++	if (ret)
++		return ret;
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+ 
+ 	return PTR_ERR_OR_ZERO(phy_provider);

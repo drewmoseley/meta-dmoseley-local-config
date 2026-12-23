@@ -11,6 +11,7 @@ SRC_URI:remove = "file://dts-exclude-memory-occupied-by-opensbi.patch"
 SRC_URI:append = " \
     file://0001-dts-milkv-duo-exclude-opensbi-memory.patch \
     file://0002-dts-milkv-duo-usb-peripheral.patch \
+    file://0003-phy-cv1800-usb2-default-to-device-mode.patch \
     file://zram.cfg \
     file://usb-gadget.cfg \
 "
