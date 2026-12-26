@@ -21,7 +21,7 @@ EmitDNS=no
 # here pulled the host's whole default route into the Duo.
 EmitRouter=no
 
-# The gadget's host_addr (see usb-gadget-net.sh) always gets .2.
+# The gadget's host_addr (see usb-gadget-net.sh) always gets .1.
 [DHCPServerStaticLease]
 MACAddress=02:11:22:33:44:02
 Address=192.168.207.1

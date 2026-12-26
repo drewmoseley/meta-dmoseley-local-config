@@ -1,4 +1,4 @@
-SUMMARY = "USB ethernet gadget (ECM) with a DHCP server, for boards with no other network"
+SUMMARY = "USB serial (gser) and ethernet (ECM) gadget with a DHCP server and login prompt, for boards with no other network"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
@@ -27,6 +27,11 @@ do_install() {
     # No RTC: sync over the gadget link once the host forwards for us.
     install -d ${D}${sysconfdir}/systemd/timesyncd.conf.d
     install -m 0644 ${UNPACKDIR}/timesyncd-usb.conf ${D}${sysconfdir}/systemd/timesyncd.conf.d
+
+    # Login prompt on the USB serial port.
+    install -d ${D}${sysconfdir}/systemd/system/getty.target.wants
+    ln -sf ${systemd_system_unitdir}/serial-getty@.service \
+        ${D}${sysconfdir}/systemd/system/getty.target.wants/serial-getty@ttyGS0.service
 }
 
 RDEPENDS:${PN} = "systemd"
