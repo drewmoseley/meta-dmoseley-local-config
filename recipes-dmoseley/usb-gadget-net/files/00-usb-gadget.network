@@ -5,6 +5,10 @@ Driver=g_ether
 
 [Network]
 Address=192.168.42.1/24
+# Host-side address is fixed by its MAC; it is also the gateway and DNS for the Duo, which has
+# no other network. The host must forward and masquerade for this to reach the internet.
+Gateway=192.168.42.2
+DNS=1.1.1.1
 DHCPServer=yes
 LinkLocalAddressing=no
 
@@ -12,3 +16,11 @@ LinkLocalAddressing=no
 PoolOffset=10
 PoolSize=20
 EmitDNS=no
+# Do not hand the host a default route: the Duo has no uplink of its own, and a router option
+# here pulled the host's whole default route into the Duo.
+EmitRouter=no
+
+# The gadget's host_addr (see usb-gadget-net.sh) always gets .2.
+[DHCPServerStaticLease]
+MACAddress=02:11:22:33:44:02
+Address=192.168.42.2
