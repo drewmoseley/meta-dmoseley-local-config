@@ -1,13 +1,14 @@
-# The gadget ethernet device (driver g_ether). The Duo is the 192.168.42.0/24 router and
-# runs a DHCP server, so a host that plugs in gets an address (the Duo is 192.168.42.1).
+# The gadget ethernet device (driver g_ether). Uses the fleet convention for USB gadget links
+# (see bin/pocketbeagle-routing): the host is 192.168.207.1, the board is 192.168.207.2. The board
+# runs a DHCP server and hands the host .1 by MAC, so a host that plugs in needs no setup.
 [Match]
 Driver=g_ether
 
 [Network]
-Address=192.168.42.1/24
-# Host-side address is fixed by its MAC; it is also the gateway and DNS for the Duo, which has
+Address=192.168.207.2/24
+# The host is also the gateway for the Duo, which has
 # no other network. The host must forward and masquerade for this to reach the internet.
-Gateway=192.168.42.2
+Gateway=192.168.207.1
 DNS=1.1.1.1
 DHCPServer=yes
 LinkLocalAddressing=no
@@ -23,4 +24,4 @@ EmitRouter=no
 # The gadget's host_addr (see usb-gadget-net.sh) always gets .2.
 [DHCPServerStaticLease]
 MACAddress=02:11:22:33:44:02
-Address=192.168.42.2
+Address=192.168.207.1
