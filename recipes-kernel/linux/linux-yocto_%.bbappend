@@ -7,6 +7,7 @@ SRC_URI:append:dmoseley-setup = " \
     file://${LOGO} \
     file://enable_splash.cfg \
     file://led.cfg \
+    file://zram.cfg \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','file://fastboot.cfg','',d)} \
     ${@bb.utils.contains('MACHINE', 'raspberrypi2', 'file://wifi-drivers.cfg file://nfsd.cfg', '', d)} \
 "
