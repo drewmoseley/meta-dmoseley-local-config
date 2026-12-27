@@ -1,0 +1,26 @@
+From: Drew Moseley
+Subject: [PATCH] riscv: sparsemem: use 32 physical address bits for the Milk-V Duo
+
+MAX_PHYSMEM_BITS is 56 on 64-bit riscv, which sizes the mem_section root table
+(SPARSEMEM_EXTREME) at 16 MiB. The Duo has 64 MB of RAM at 0x80000000, so that
+table took a quarter of the memory. 32 bits covers all RAM the SoC can address.
+
+Upstream-Status: Inappropriate [local]
+---
+diff --git a/arch/riscv/include/asm/sparsemem.h b/arch/riscv/include/asm/sparsemem.h
+index 2f901a4..0439ba9 100644
+--- a/arch/riscv/include/asm/sparsemem.h
++++ b/arch/riscv/include/asm/sparsemem.h
+@@ -5,7 +5,11 @@
+ 
+ #ifdef CONFIG_SPARSEMEM
+ #ifdef CONFIG_64BIT
+-#define MAX_PHYSMEM_BITS	56
++/*
++ * Local: this SoC has at most 4 GB of address space for RAM. 56 bits makes the
++ * SPARSEMEM_EXTREME mem_section root table 16 MiB, a quarter of the 64 MB Duo.
++ */
++#define MAX_PHYSMEM_BITS	32
+ #else
+ #define MAX_PHYSMEM_BITS	32
+ #endif /* CONFIG_64BIT */
