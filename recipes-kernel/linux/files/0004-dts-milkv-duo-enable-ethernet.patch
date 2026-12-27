@@ -1,0 +1,24 @@
+From: Drew Moseley
+Subject: [PATCH] dts: milkv-duo: enable the on-chip Ethernet MAC and PHY
+
+The SoC dtsi defines gmac0 and the internal PHY (via the MDIO mux) but leaves
+them disabled. The Duo carrier board brings the PHY pairs out to the RJ45.
+
+Upstream-Status: Inappropriate [local]
+---
+diff --git a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+index 9ac7fb1..7430466 100644
+--- a/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
++++ b/arch/riscv/boot/dts/sophgo/cv1800b-milkv-duo.dts
+@@ -111,3 +111,11 @@
+ 	dr_mode = "peripheral";
+ 	status = "okay";
+ };
++
++&mdio {
++	status = "okay";
++};
++
++&gmac0 {
++	status = "okay";
++};
