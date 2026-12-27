@@ -23,3 +23,11 @@ do_install:append:dmoseley-setup () {
         install -m 0644 ${UNPACKDIR}/wl.network ${D}${sysconfdir}/systemd/network
     fi
 }
+
+# Milk-V Duo: fixed Ethernet MAC (the on-chip MAC has none).
+SRC_URI:append:milkv-duo = " file://10-duo-eth.link"
+FILES:${PN}:append:milkv-duo = " ${sysconfdir}/systemd/network/10-duo-eth.link"
+do_install:append:milkv-duo () {
+    install -d ${D}${sysconfdir}/systemd/network
+    install -m 0644 ${UNPACKDIR}/10-duo-eth.link ${D}${sysconfdir}/systemd/network
+}
