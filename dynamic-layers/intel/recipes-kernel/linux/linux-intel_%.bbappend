@@ -5,6 +5,8 @@ LOGO = "${LOGO_PREFIX}_${DMOSELEY_DISPLAY_RESOLUTION}.ppm"
 
 SRC_URI += " \
     file://wifi.cfg \
+    file://zram.cfg \
+    file://nfsd.cfg \
     file://${LOGO} \
     file://enable_splash.cfg \
     ${@bb.utils.contains('DMOSELEY_FEATURES','dmoseley-fastboot','file://fastboot.cfg','',d)} \
