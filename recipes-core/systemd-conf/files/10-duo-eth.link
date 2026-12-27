@@ -1,8 +1,8 @@
 # Milk-V Duo: the on-chip Ethernet MAC has no stored address, so the kernel picks a random one on
-# every boot (new device in NetAlertX/DHCP each time). Pin one. 02:11:22:33:44:01/02 are the USB
-# gadget pair (usb-gadget-net); this is the next one.
+# every boot (a new device in NetAlertX/DHCP each time). Pin one. This is the address the board
+# first got, which NetAlertX already knows. (02:11:22:33:44:01/02 are the USB gadget pair.)
 [Match]
 OriginalName=eth*
 
 [Link]
-MACAddress=02:11:22:33:44:03
+MACAddress=06:24:36:61:1d:6a
