@@ -24,17 +24,19 @@ echo 0x01 > "$G/bDeviceProtocol"
 mkdir -p "$G/strings/0x409"
 HOST=$(cat /etc/hostname 2>/dev/null || echo board)
 echo "$HOST"   > "$G/strings/0x409/serialnumber"
-echo "dmoseley" > "$G/strings/0x409/manufacturer"
+# The host udev rule for the Duo (gser) matches the manufacturer string, so it comes from the recipe.
+echo "@MANUFACTURER@" > "$G/strings/0x409/manufacturer"
 echo "$HOST USB serial + ethernet" > "$G/strings/0x409/product"
 
 mkdir -p "$G/configs/c.1/strings/0x409"
-echo "GSER+ECM" > "$G/configs/c.1/strings/0x409/configuration"
+echo "serial+ECM" > "$G/configs/c.1/strings/0x409/configuration"
 
-# Serial console: /dev/ttyGS0 here, /dev/ttyUSBx on the host. Linked first and as plain gser (no
+# Serial console: /dev/ttyGS0 here; on the host /dev/ttyUSBx for gser (Duo, needs its udev rule) or
+# /dev/ttyACMx for acm (cdc_acm binds it, no rule). Linked first and, on the Duo, as plain gser (no
 # interrupt endpoint) as an experiment: ECM first plus ACM received frames but barely transmitted,
 # possibly because of the Duo's small dwc2 TX FIFOs. If Ethernet stalls again, drop this.
-mkdir -p "$G/functions/gser.GS0"
-ln -s "$G/functions/gser.GS0" "$G/configs/c.1/"
+mkdir -p "$G/functions/@SERIAL@.GS0"
+ln -s "$G/functions/@SERIAL@.GS0" "$G/configs/c.1/"
 
 # Fixed locally-administered MAC (the same on every board: connect one board per host at a time) addresses so interface names stay stable.
 mkdir -p "$G/functions/ecm.usb0"

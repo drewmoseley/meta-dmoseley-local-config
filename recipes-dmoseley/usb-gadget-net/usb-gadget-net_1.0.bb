@@ -11,6 +11,14 @@ SRC_URI = " \
 
 S = "${UNPACKDIR}"
 
+# gser needs a host-side udev rule (71-milkv-duo-serial.rules, keyed on the manufacturer string);
+# acm is claimed by the standard cdc_acm driver. The Duo keeps its tested gser setup.
+USB_GADGET_SERIAL ?= "acm"
+USB_GADGET_SERIAL:milkv-duo = "gser"
+USB_GADGET_MANUFACTURER ?= "dmoseley"
+USB_GADGET_MANUFACTURER:milkv-duo = "Milk-V"
+PACKAGE_ARCH = "${MACHINE_ARCH}"
+
 inherit systemd
 
 SYSTEMD_SERVICE:${PN} = "usb-gadget-net.service"
@@ -19,6 +27,7 @@ SYSTEMD_SERVICE:${PN} = "usb-gadget-net.service"
 do_install() {
     install -d ${D}${libexecdir}
     install -m 0755 ${UNPACKDIR}/usb-gadget-net.sh ${D}${libexecdir}/usb-gadget-net
+    sed -i -e "s/@SERIAL@/${USB_GADGET_SERIAL}/g" -e "s/@MANUFACTURER@/${USB_GADGET_MANUFACTURER}/g" ${D}${libexecdir}/usb-gadget-net
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${UNPACKDIR}/usb-gadget-net.service ${D}${systemd_system_unitdir}
     install -d ${D}${sysconfdir}/systemd/network
