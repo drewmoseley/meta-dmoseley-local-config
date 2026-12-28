@@ -4,7 +4,7 @@ DISTRO_FEATURES:append = " wifi "
 # Add wifi for beaglebone since we will use either a bbb wireless or a USB dongle
 MACHINE_FEATURES:append:beaglebone = " wifi "
 IMAGE_INSTALL:append = " \
-    ${@bb.utils.contains('MACHINE', 'beaglebone', 'wl18xx-fw wlconf linux-firmware-wlcommon linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
+    ${@bb.utils.contains('MACHINE', 'beaglebone', 'wl18xx-fw wlconf linux-firmware-wlcommon linux-firmware-mt76x2 linux-firmware-ralink linux-firmware-mt7601u linux-firmware-rtl8188 linux-firmware-rtl8192ce linux-firmware-rtl8192cu linux-firmware-rtl8192su', '', d)} \
     ${@bb.utils.contains('MACHINE', 'beagleplay', 'wl18xx-fw wlconf', '', d)} \
     ${@bb.utils.contains('MACHINE', 'pocketbeagle2', 'linux-firmware-ralink', '', d)} \
     ${@bb.utils.contains('MACHINE', 'raspberrypi0', 'linux-firmware-ralink linux-firmware-rtl8188 linux-firmware-rtl8821', '', d)} \
