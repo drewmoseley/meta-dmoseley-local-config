@@ -44,4 +44,4 @@ do_install() {
 }
 
 RDEPENDS:${PN} = "systemd"
-COMPATIBLE_MACHINE = "(milkv-duo|pocketbeagle2)"
+COMPATIBLE_MACHINE = "(milkv-duo|pocketbeagle2|beaglebone)"
