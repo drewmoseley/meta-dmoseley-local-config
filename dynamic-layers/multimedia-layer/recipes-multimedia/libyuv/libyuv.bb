@@ -1,5 +1,6 @@
-# Copied unchanged from meta-openembedded master: libcamera 0.8.0 (carried in this layer) depends on it.
+# Copied from meta-openembedded master: libcamera 0.8.0 (carried in this layer) depends on it.
 # Delete with libcamera_0.8.0.bb once wrynose carries libcamera 0.8 or newer.
+# Local change: boolean value rewritten for the older bitbake syntax in wrynose.
 SUMMARY = "libyuv is an open source project that includes YUV scaling and conversion functionality"
 HOMEPAGE = "https://chromium.googlesource.com/libyuv/libyuv"
 SECTION = "libs"
@@ -12,7 +13,7 @@ SRC_URI = "git://chromium.googlesource.com/libyuv/libyuv;protocol=https;branch=m
 SRCREV = "a149f27525784c9f820a2ff0a536a72cec24e73c"
 PV = "0.1+git"
 
-UPSTREAM_CHECK_COMMITS = True
+UPSTREAM_CHECK_COMMITS = "1"
 
 inherit cmake
 

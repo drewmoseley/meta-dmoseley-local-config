@@ -1,11 +1,12 @@
-# Copied unchanged from meta-openembedded master (meta-multimedia, libcamera 0.8.0). wrynose ships
+# Copied from meta-openembedded master (meta-multimedia, libcamera 0.8.0). wrynose ships
 # 0.6.0, whose API rpicam-apps 1.15.0 does not build against. Delete this recipe and its patch once
 # wrynose carries libcamera 0.8 or newer.
+# Local change: license operator rewritten for the older bitbake syntax in wrynose.
 SUMMARY = "Linux libcamera framework"
 HOMEPAGE = "https://libcamera.org/"
 SECTION = "libs"
 
-LICENSE = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+LICENSE = "GPL-2.0-or-later & LGPL-2.1-or-later"
 
 LIC_FILES_CHKSUM = "\
     file://LICENSES/GPL-2.0-or-later.txt;md5=fed54355545ffd980b814dab4a3b312c \
