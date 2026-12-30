@@ -6,4 +6,5 @@ SRC_URI:append:orange-pi-zero = " \
     file://zram.cfg \
     file://nfsd.cfg \
     file://docker.cfg \
+    file://usb-gadget.cfg \
 "
