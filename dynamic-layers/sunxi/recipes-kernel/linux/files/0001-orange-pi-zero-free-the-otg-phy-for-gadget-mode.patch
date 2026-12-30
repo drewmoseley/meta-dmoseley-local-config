@@ -7,6 +7,8 @@ MUSB controller sits in a_wait_vrise even with dr_mode = "peripheral" and the
 micro-USB port never enumerates as a device. The board only routes the
 micro-USB to this PHY, so these two host controllers drive no connector.
 
+Upstream-Status: Inappropriate [board-specific choice: gadget on the only data port]
+
 ---
  arch/arm/boot/dts/allwinner/sun8i-h2-plus-orangepi-zero.dts | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
