@@ -16,7 +16,7 @@ Optional, through `dynamic-layers/`; each part applies only when its layer is pr
 `meta-python`, `meta-networking`, `meta-multimedia`, `meta-raspberrypi`, `meta-intel`,
 `meta-ti-bsp`, `meta-riscv`, `meta-virtualization` and `meta-chromium`.
 
-The bundled `conf/distro/dmoseley-distro.conf` also requires Poky (`conf/distro/poky.conf`).
+The bundled `conf/distro/dmoseley-distro.conf` also requires `meta-poky` (from the `meta-yocto` repository, which provides `conf/distro/poky.conf`).
 With a different distro, use the class directly (below).
 
 ## How it is switched on
