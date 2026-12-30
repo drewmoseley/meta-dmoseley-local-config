@@ -7,4 +7,5 @@ SRC_URI:append:orange-pi-zero = " \
     file://nfsd.cfg \
     file://docker.cfg \
     file://usb-gadget.cfg \
+    file://0001-orange-pi-zero-free-the-otg-phy-for-gadget-mode.patch \
 "

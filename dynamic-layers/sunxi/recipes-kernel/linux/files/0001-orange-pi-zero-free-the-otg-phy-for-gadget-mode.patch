@@ -1,0 +1,33 @@
+From: Drew Moseley <drew.moseley@toradex.com>
+Subject: [PATCH] ARM: dts: orange-pi-zero: free the OTG PHY for gadget mode
+
+ehci0 and ohci0 use usbphy 0, the same PHY as usb_otg. Their probe calls
+phy_set_mode(HOST) on it, which flips the PHY to host and starts VBUS, so the
+MUSB controller sits in a_wait_vrise even with dr_mode = "peripheral" and the
+micro-USB port never enumerates as a device. The board only routes the
+micro-USB to this PHY, so these two host controllers drive no connector.
+
+---
+ arch/arm/boot/dts/allwinner/sun8i-h2-plus-orangepi-zero.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/arch/arm/boot/dts/allwinner/sun8i-h2-plus-orangepi-zero.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h2-plus-orangepi-zero.dts
+@@ -137,7 +137,7 @@
+ };
+ 
+ &ehci0 {
+-	status = "okay";
++	status = "disabled";
+ };
+ 
+ &ehci1 {
+@@ -184,7 +184,7 @@
+ };
+ 
+ &ohci0 {
+-	status = "okay";
++	status = "disabled";
+ };
+ 
+ &ohci1 {
